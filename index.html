@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>古韵·创意作品展示</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- 水墨入场特效层 -->
+    <div id="ink-splash-intro" class="ink-splash-intro">
+        <canvas id="intro-canvas" class="intro-canvas"></canvas>
+    </div>
+
+    <!-- 自定义光标层 -->
+    <div id="custom-cursor" class="custom-cursor"></div>
+    <canvas id="ink-trail-canvas" class="ink-trail-canvas"></canvas>
+
+    <!-- 主内容容器 -->
+    <main id="main-content" class="main-content hidden">
+        <!-- 横向滚动画廊容器 -->
+        <section id="gallery-section" class="gallery-section">
+            <div id="gallery-wrapper" class="gallery-wrapper">
+                <!-- 作品项将通过 JS 动态生成 -->
+            </div>
+        </section>
+
+        <!-- 作品详情展示层 -->
+        <div id="work-detail-overlay" class="work-detail-overlay hidden">
+            <div class="work-detail-content">
+                <button id="close-detail" class="close-detail-btn">×</button>
+                <div id="detail-placeholder" class="detail-placeholder"></div>
+                <div id="detail-info" class="detail-info">
+                    <h2 id="detail-title" class="detail-title"></h2>
+                    <p id="detail-description" class="detail-description"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 导航提示 -->
+        <div class="nav-hint">
+            <p>滚动浏览 | 拖拽探索</p>
+        </div>
+    </main>
+
+    <script type="module" src="scripts/main.js"></script>
+</body>
+</html>
