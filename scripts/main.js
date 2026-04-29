@@ -121,6 +121,20 @@ class ChineseAncientStyleGallery {
             
             checkScroll();
         }
+        
+        // 监听作品详情显示事件
+        window.addEventListener('workDetailShowing', () => {
+            if (this.horizontalGallery) {
+                this.horizontalGallery.disableInteraction();
+            }
+        });
+        
+        // 监听作品详情隐藏事件
+        window.addEventListener('workDetailHidden', () => {
+            if (this.horizontalGallery) {
+                this.horizontalGallery.enableInteraction();
+            }
+        });
     }
     
     /**

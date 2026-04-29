@@ -61,6 +61,11 @@ export class WorkDetail {
         this.currentWork = detail.work;
         this.currentElement = detail.element;
         
+        // 触发事件：详情即将显示
+        window.dispatchEvent(new CustomEvent('workDetailShowing', {
+            detail: { work: detail.work, element: detail.element }
+        }));
+        
         // 设置内容
         this.titleElement.textContent = detail.work.title;
         this.descriptionElement.textContent = detail.work.description;
@@ -71,6 +76,11 @@ export class WorkDetail {
         // 显示遮罩层
         this.overlay.classList.add('active');
         
+        // 触发事件：详情已显示
+        window.dispatchEvent(new CustomEvent('workDetailShown', {
+            detail: { work: detail.work, element: detail.element }
+        }));
+        
         this.isAnimating = false;
     }
     
@@ -79,11 +89,21 @@ export class WorkDetail {
         
         this.isAnimating = true;
         
+        // 触发事件：详情即将隐藏
+        window.dispatchEvent(new CustomEvent('workDetailHiding', {
+            detail: { work: this.currentWork, element: this.currentElement }
+        }));
+        
         // 执行反向 FLIP 动画
         await this.performFLIPAnimation(this.currentElement, 'backward');
         
         // 隐藏遮罩层
         this.overlay.classList.remove('active');
+        
+        // 触发事件：详情已隐藏
+        window.dispatchEvent(new CustomEvent('workDetailHidden', {
+            detail: { work: this.currentWork, element: this.currentElement }
+        }));
         
         this.isAnimating = false;
         this.currentWork = null;
