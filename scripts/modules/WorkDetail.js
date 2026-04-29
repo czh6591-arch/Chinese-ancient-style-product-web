@@ -6,6 +6,8 @@ export class WorkDetail {
     constructor(options = {}) {
         this.overlay = document.getElementById('work-detail-overlay');
         this.placeholder = document.getElementById('detail-placeholder');
+        this.imageElement = document.getElementById('detail-image');
+        this.imagePlaceholder = document.getElementById('detail-image-placeholder');
         this.titleElement = document.getElementById('detail-title');
         this.descriptionElement = document.getElementById('detail-description');
         this.closeButton = document.getElementById('close-detail');
@@ -70,6 +72,12 @@ export class WorkDetail {
         this.titleElement.textContent = detail.work.title;
         this.descriptionElement.textContent = detail.work.description;
         
+        // 重置图片状态
+        this.resetImageState();
+        
+        // 预加载图片
+        this.preloadImage(detail.work.image, detail.work.title);
+        
         // 执行 FLIP 动画
         await this.performFLIPAnimation(detail.element, 'forward');
         
@@ -104,6 +112,9 @@ export class WorkDetail {
         window.dispatchEvent(new CustomEvent('workDetailHidden', {
             detail: { work: this.currentWork, element: this.currentElement }
         }));
+        
+        // 重置图片状态
+        this.resetImageState();
         
         this.isAnimating = false;
         this.currentWork = null;
@@ -166,6 +177,57 @@ export class WorkDetail {
                 resolve();
             }, this.options.animationDuration);
         });
+    }
+    
+    /**
+     * 重置图片状态
+     */
+    resetImageState() {
+        // 隐藏图片，显示占位符
+        if (this.imageElement) {
+            this.imageElement.style.display = 'none';
+            this.imageElement.src = '';
+            this.imageElement.alt = '';
+        }
+        
+        if (this.imagePlaceholder) {
+            this.imagePlaceholder.style.display = 'flex';
+        }
+    }
+    
+    /**
+     * 预加载图片
+     */
+    preloadImage(src, alt) {
+        if (!this.imageElement || !this.imagePlaceholder) return;
+        
+        // 设置图片属性
+        this.imageElement.src = src;
+        this.imageElement.alt = alt;
+        
+        // 图片加载成功
+        const handleImageLoad = () => {
+            this.imageElement.style.display = 'block';
+            this.imagePlaceholder.style.display = 'none';
+            
+            // 移除事件监听器
+            this.imageElement.removeEventListener('load', handleImageLoad);
+            this.imageElement.removeEventListener('error', handleImageError);
+        };
+        
+        // 图片加载失败
+        const handleImageError = () => {
+            this.imageElement.style.display = 'none';
+            this.imagePlaceholder.style.display = 'flex';
+            
+            // 移除事件监听器
+            this.imageElement.removeEventListener('load', handleImageLoad);
+            this.imageElement.removeEventListener('error', handleImageError);
+        };
+        
+        // 添加事件监听器
+        this.imageElement.addEventListener('load', handleImageLoad);
+        this.imageElement.addEventListener('error', handleImageError);
     }
     
     destroy() {
